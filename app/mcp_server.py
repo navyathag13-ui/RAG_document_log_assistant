@@ -13,6 +13,9 @@ Run:  python -m app.mcp_server        (stdio transport)
 
 It reads the same vector store as the API (CHROMA_DB_PATH), so documents
 ingested through POST /ingest are searchable here too.
+
+Access is controlled per token and per tool (app/mcp_auth.py): list_tools only
+shows the tools the client's token allows, and every call is checked again.
 """
 from __future__ import annotations
 
@@ -21,9 +24,18 @@ import sys
 
 from mcp.server.fastmcp import FastMCP
 
+from app import mcp_auth
 from app.services.agent_service import DocumentSearchPlugin, EquipmentStatusPlugin
 
-mcp = FastMCP("rag-document-log-assistant")
+policy = mcp_auth.load_policy()
+
+
+class AuthorizedFastMCP(FastMCP):
+    async def list_tools(self):
+        return [t for t in await super().list_tools() if policy.allows(t.name)]
+
+
+mcp = AuthorizedFastMCP("rag-document-log-assistant")
 
 _docs = DocumentSearchPlugin()
 _equipment = EquipmentStatusPlugin()
@@ -34,6 +46,7 @@ def search_documents(query: str, top_k: int = 4) -> str:
     """Search the indexed engineering documents (manuals, troubleshooting guides,
     logs, notes) for passages relevant to a query. Each passage is prefixed with
     its chunk_id, document name and relevance score."""
+    policy.check("search_documents")
     return _docs.search_documents(query=query, top_k=top_k)
 
 
@@ -42,6 +55,7 @@ def check_equipment_status(equipment_id: str) -> str:
     """Look up a piece of equipment's current status by ID (e.g. 'HX-9000',
     'SCU-400', 'PUMP-01'): status, active fault codes, last maintenance date,
     operating hours. Simulated/mock data, not a live feed."""
+    policy.check("check_equipment_status")
     return _equipment.check_equipment_status(equipment_id=equipment_id)
 
 

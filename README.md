@@ -16,7 +16,7 @@ Built around the AI-103 (Azure AI Apps and Agents Developer Associate) syllabus.
 - The same agent built twice, on **Semantic Kernel** and on **LangChain**, and scored head to head on 21 labeled tool-choice questions (both 41 of 42 turns correct; Semantic Kernel faster)
 - A third version on **LangGraph** with **conversation memory** and a **human approval step**: it can open a maintenance work order, but the graph pauses with `interrupt()` and saves nothing until a person approves ([details](#langgraph-version-memory-and-an-approval-step))
 - **LlamaIndex retrievers** scored on the same 15 retrieval questions as the project's own search ([details](#llamaindex-retrievers-on-the-same-questions))
-- An **MCP server** that exposes the agent's two tools to any MCP client
+- An **MCP server** that exposes the agent's two tools to any MCP client, with token auth and per-tool permissions
 - **Conversation history and agent traces in MongoDB**: every `/ask` and `/agent` turn is saved with its tool calls, citations, safety and groundedness results, plus a review queue and aggregation-pipeline stats ([details](#conversation-history-in-mongodb))
 - A **Gradio demo UI** (Ask, Agent and Documents tabs) that calls the same API endpoints, so demos go through the same validation and safety checks
 - Still fully usable **offline** with no cloud services at all
@@ -61,11 +61,11 @@ Everything here was run on my own laptop (Apple M4, 10 cores, 16 GB). The raw nu
 | Where is async used? | `/ask` (the LLM and Content Safety calls are awaited) and `/agent`. The retrieval-heavy endpoints (`/search`, `/ingest`, the evaluation routes) run in FastAPI's threadpool, which suits CPU-bound embedding work. |
 | Does the Docker image work? | Yes. I cloned the repo fresh, built the image, started the container, and it reported healthy. `/health`, `/ingest`, `/search` and `/ask` all responded. Verified on Apple silicon (arm64). |
 | Does the model's structured output validate? | On the 15 benchmark questions against the live `gpt-4.1-mini` deployment (2026-10-24), 15 of 15 `/ask` answers and 15 of 15 `/agent` answers passed schema and citation validation on the first attempt, so the retry and fallback weren't needed. Every `/ask` answer cited at least one chunk from the expected document. Raw results in [`bench/structured_output_results.json`](bench/structured_output_results.json). |
-| Can an MCP client use the tools? | Yes. A Python MCP client started the server over stdio, listed both tools and called each one ([`bench/mcp_stdio_check.py`](bench/mcp_stdio_check.py)). |
+| Can an MCP client use the tools? | Yes. A Python MCP client started the server over stdio, listed both tools and called each one; with auth on, a token scoped to one tool saw only that tool and was refused the other ([`bench/mcp_stdio_check.py`](bench/mcp_stdio_check.py)). |
 | Does field extraction work? | Yes, on 20 labeled work-order PDFs I wrote (see [Field extraction](#post-extract-work-order-fields) below). With `gpt-4.1-mini` every field was right on 14 of 14 tuning documents and on 6 of 6 held-out documents written after tuning, with no invented values. |
 | Does the agent pick the right tool, and does the framework matter? | I scored it on 21 labeled questions (8 documentation, 5 equipment status, 4 needing both, 4 too vague to answer without a clarifying question), 2 runs each, with the agent built on Semantic Kernel and again on LangChain sharing the same prompt, tools, response format and validation. Both chose the right tools on 41 of 42 turns and returned valid JSON on 42 of 42; the one miss for each was the same question, answered without searching. Semantic Kernel was faster (median 7.6 s per turn vs 11.5 s). Details in [Comparing Semantic Kernel and LangChain](#comparing-semantic-kernel-and-langchain). |
 | Does the MongoDB history hold up on live traffic? | Yes. The 21 labeled agent questions went through the real `/agent` endpoint on `gpt-4.1-mini` into MongoDB 7: all 21 turns read back with their tool calls exactly as returned (0 mismatches), in order, across 4 sessions. The review queue caught 2 turns, both false alarms from the safety layers (see [below](#conversation-history-in-mongodb)). |
-| Are there automated tests? | Yes: 118 pytest tests (the LangGraph agent's approval, decline, memory and retry paths with a scripted model, the MongoDB history store and its API against both an in-memory MongoDB and a real MongoDB 7 server, the LangChain agent's tool loop with a scripted model, field extraction and its grounding checks, text splitting, file loading, safety and groundedness checks, answer scoring, structured-output validation with its retry and fallback, the MCP server through a real MCP client session, the Gradio UI handlers and the whole API end to end with the real embedding model and a temporary vector store). They run offline in GitHub Actions along with a Docker build. |
+| Are there automated tests? | Yes: 125 pytest tests (the LangGraph agent's approval, decline, memory and retry paths with a scripted model, the MongoDB history store and its API against both an in-memory MongoDB and a real MongoDB 7 server, the LangChain agent's tool loop with a scripted model, field extraction and its grounding checks, text splitting, file loading, safety and groundedness checks, answer scoring, structured-output validation with its retry and fallback, the MCP server and its token and per-tool permission checks through a real MCP client session, the Gradio UI handlers and the whole API end to end with the real embedding model and a temporary vector store). They run offline in GitHub Actions along with a Docker build. |
 
 While writing the tests I found and fixed a real bug: a long log with no blank lines or sentence punctuation used to become a single 24,579-character chunk. It now splits into 50 chunks under 550 characters, and the sample documents chunk exactly as before.
 
@@ -462,6 +462,19 @@ To register it with an MCP client, point the client at that command (for example
 python bench/mcp_stdio_check.py
 ```
 
+#### Auth: tokens and per-tool permissions
+
+[`app/mcp_auth.py`](app/mcp_auth.py) controls which client may call which tool. The server reads `MCP_AUTH_TOKENS`, a JSON object that maps the SHA-256 digest of each token to the tools it may call (`"*"` for all). Only digests are stored, so the config holds no usable token. The client passes its token in `MCP_CLIENT_TOKEN`; over stdio the client starts the server, so this goes in the `env` block of the client's MCP config.
+
+```bash
+python -m app.mcp_auth new search_documents   # prints a new token and its MCP_AUTH_TOKENS entry
+```
+
+- `list_tools` returns only the tools the token allows, and every call is checked again, so a hidden tool cannot be called by name.
+- A missing or unknown token gets no tools. A config that does not parse refuses every call (fail closed).
+- Tokens are compared in constant time, and each allow or deny is logged to stderr (stdout carries the protocol).
+- With `MCP_AUTH_TOKENS` unset, auth is off for local development and a warning is logged.
+
 ### `POST /prompts`, `POST /compare`, `POST /evaluate`, `GET /experiments*`, `GET/POST /benchmark/*`
 
 Unchanged v2 features (prompt template CRUD, side-by-side comparison, rule-based evaluation, experiment history, built-in 15-question benchmark). See `/docs` for full schemas. Content Safety screening is deliberately **not** applied to `/compare` or `/benchmark` — both can fan out to many LLM calls per request (up to 4 templates, or 15 benchmark questions), and adding a Content Safety call per generated answer there would multiply API usage for what's fundamentally an internal evaluation tool, not a user-facing answer path. `/ask` and `/agent` are the two endpoints that actually return answers to an end user, so that's where the safeguards are applied.
@@ -678,6 +691,7 @@ RAG_document_log_assistant/
 ├── app/
 │   ├── main.py                       # FastAPI app, lifespan, Azure Monitor wiring
 │   ├── mcp_server.py                 # MCP server exposing the agent's two tools (stdio)
+│   ├── mcp_auth.py                   # MCP tokens and per-tool permissions
 │   ├── ui/gradio_app.py              # Gradio demo UI over the HTTP API (Ask, Agent, Documents)
 │   ├── api/
 │   │   ├── routes.py                 # v1: ingest, search, ask, documents, health
