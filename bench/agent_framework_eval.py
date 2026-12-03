@@ -1,7 +1,10 @@
-"""Compare the Semantic Kernel and LangChain versions of the same agent.
+"""Compare the Semantic Kernel, LangChain and LangGraph versions of the same agent.
 
-Both agents share the system prompt, the two tools, the JSON response format
-and the validate-and-retry loop; only the framework differs. Each runs the 21
+All agents share the two read tools, the JSON response format and the
+validate-and-retry loop; only the framework differs. The LangGraph agent also
+has a third tool (create_work_order, behind a human approval step) and one
+extra prompt paragraph about it, so on these 21 questions it must also choose
+NOT to write: any call to it counts as a wrong tool choice. Each runs the 21
 labeled questions in bench/agent_tool_questions.json against the LLM backend
 configured in .env, for --runs passes, alternating framework order per
 question so neither always goes first.
@@ -13,6 +16,8 @@ Scored per turn:
   seconds              wall time for the whole turn (each turn times out at 120 s)
 
 Run:  python bench/agent_framework_eval.py --runs 2
+      python bench/agent_framework_eval.py --frameworks semantic_kernel langchain langgraph \
+          --out bench/agent_framework_results_3way.json
 """
 import argparse
 import asyncio
@@ -31,13 +36,14 @@ os.environ["CHROMA_DB_PATH"] = os.path.join(tmp, "chroma")
 os.environ["EXPERIMENTS_DB_PATH"] = os.path.join(tmp, "experiments.db")
 sys.path.insert(0, str(ROOT))
 
-from app.services import agent_langchain, agent_service, ingest_service, llm_service  # noqa: E402
+from app.services import agent_langchain, agent_langgraph, agent_service, ingest_service, llm_service  # noqa: E402
 
 TURN_TIMEOUT = 120
 
 FRAMEWORKS = {
     "semantic_kernel": agent_service.run_agent,
     "langchain": agent_langchain.run_agent,
+    "langgraph": agent_langgraph.run_agent,
 }
 
 
@@ -90,7 +96,7 @@ def summarise(rows: list[dict]) -> dict:
     }
 
 
-async def main(runs: int, out: Path) -> None:
+async def main(runs: int, out: Path, frameworks: list[str]) -> None:
     resolved = llm_service.resolve()
     if resolved.provider == "none":
         sys.exit("No LLM backend configured in .env; nothing to measure.")
@@ -101,7 +107,8 @@ async def main(runs: int, out: Path) -> None:
     rows = []
     for run in range(1, runs + 1):
         for i, q in enumerate(questions):
-            order = list(FRAMEWORKS) if (i + run) % 2 else list(reversed(FRAMEWORKS))
+            shift = (i + run) % len(frameworks)  # rotate so no framework always goes first
+            order = frameworks[shift:] + frameworks[:shift]
             for fw in order:
                 r = await run_one(fw, q)
                 r["run"] = run
@@ -115,7 +122,7 @@ async def main(runs: int, out: Path) -> None:
         "run_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "runs": runs,
         "questions": len(questions),
-        "summary": {fw: summarise([r for r in rows if r["framework"] == fw]) for fw in FRAMEWORKS},
+        "summary": {fw: summarise([r for r in rows if r["framework"] == fw]) for fw in frameworks},
         "rows": rows,
     }
     out.write_text(json.dumps(result, indent=2) + "\n")
@@ -127,5 +134,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=2)
     parser.add_argument("--out", default="bench/agent_framework_results.json")
+    parser.add_argument("--frameworks", nargs="+", choices=list(FRAMEWORKS),
+                        default=["semantic_kernel", "langchain"])
     args = parser.parse_args()
-    asyncio.run(main(args.runs, ROOT / args.out))
+    asyncio.run(main(args.runs, ROOT / args.out, args.frameworks))

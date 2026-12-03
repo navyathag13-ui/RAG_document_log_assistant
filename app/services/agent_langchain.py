@@ -138,9 +138,10 @@ async def run_agent(query: str, chat_model: Optional[Any] = None) -> AgentResult
     # as Semantic Kernel sends it. Passed as response_format, LangChain switches
     # to its parse() path, which requires strict tool schemas and would make the
     # two agents' requests differ.
-    model = base.bind_tools([tool for _, tool in TOOLS.values()]).bind(
-        extra_body={"response_format": structured_output.RESPONSE_FORMAT}
-    )
+    model = base.bind_tools([tool for _, tool in TOOLS.values()])
+    fmt = structured_output.agent_response_format()
+    if fmt is not None:
+        model = model.bind(extra_body={"response_format": fmt})
 
     trace: list[ToolCallRecord] = []
     messages: list[BaseMessage] = [SystemMessage(_AGENT_SYSTEM_PROMPT), HumanMessage(query)]

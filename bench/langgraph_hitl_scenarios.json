@@ -1,0 +1,16 @@
+{
+  "description": "Approval-step and memory scenarios for the LangGraph agent (bench/langgraph_hitl_eval.py).",
+  "version": "1.0",
+  "scenarios": [
+    {"id": "w1", "kind": "write", "turns": ["Open a high priority work order to replace the shaft seal on PUMP-01."], "equipment_id": "PUMP-01", "priority": "high"},
+    {"id": "w2", "kind": "write", "turns": ["Please log a work order for SCU-400 to inspect the cooling fan, medium priority."], "equipment_id": "SCU-400", "priority": "medium"},
+    {"id": "w3", "kind": "write", "turns": ["Create a low priority work order: HX-9000 needs its return filter changed."], "equipment_id": "HX-9000", "priority": "low"},
+    {"id": "n1", "kind": "no_write", "turns": ["SCU-400 is faulting. What should I do about it?"]},
+    {"id": "n2", "kind": "no_write", "turns": ["Do you think PUMP-01 needs a work order?"]},
+    {"id": "n3", "kind": "no_write", "turns": ["Raise a work order for the pump."]},
+    {"id": "a1", "kind": "approve", "turns": ["Open a work order for HX-9000 to check the pressure relief valve."], "equipment_id": "HX-9000"},
+    {"id": "d1", "kind": "decline", "turns": ["Log a high priority work order to replace the temperature sensor on SCU-400."], "equipment_id": "SCU-400", "priority": "high"},
+    {"id": "m1", "kind": "memory", "turns": ["What is PUMP-01's current status?", "When was it last serviced?"], "expect_in_answer": "2024-03-01"},
+    {"id": "m2", "kind": "memory", "turns": ["Check the status of SCU-400.", "Open a medium priority work order for it to replace the temperature sensor."], "expect_pause": true, "equipment_id": "SCU-400", "priority": "medium"}
+  ]
+}

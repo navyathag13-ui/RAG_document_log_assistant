@@ -14,6 +14,8 @@ Built around the AI-103 (Azure AI Apps and Agents Developer Associate) syllabus.
 - **Document field extraction** (`POST /extract`): pulls equipment ID, date, technician, parts, downtime and status out of a work-order PDF as JSON, checks every value against the document text and flags anything it can't verify for human review
 - **Schema-validated answers**: `/ask` and `/agent` return a Pydantic-validated JSON object (answer, cited chunk IDs, confidence, needs-human-review) via Azure OpenAI structured outputs, with a retry and a flagged fallback when validation fails
 - The same agent built twice, on **Semantic Kernel** and on **LangChain**, and scored head to head on 21 labeled tool-choice questions (both 41 of 42 turns correct; Semantic Kernel faster)
+- A third version on **LangGraph** with **conversation memory** and a **human approval step**: it can open a maintenance work order, but the graph pauses with `interrupt()` and saves nothing until a person approves ([details](#langgraph-version-memory-and-an-approval-step))
+- **LlamaIndex retrievers** scored on the same 15 retrieval questions as the project's own search ([details](#llamaindex-retrievers-on-the-same-questions))
 - An **MCP server** that exposes the agent's two tools to any MCP client
 - **Conversation history and agent traces in MongoDB**: every `/ask` and `/agent` turn is saved with its tool calls, citations, safety and groundedness results, plus a review queue and aggregation-pipeline stats ([details](#conversation-history-in-mongodb))
 - A **Gradio demo UI** (Ask, Agent and Documents tabs) that calls the same API endpoints, so demos go through the same validation and safety checks
@@ -63,7 +65,7 @@ Everything here was run on my own laptop (Apple M4, 10 cores, 16 GB). The raw nu
 | Does field extraction work? | Yes, on 20 labeled work-order PDFs I wrote (see [Field extraction](#post-extract-work-order-fields) below). With `gpt-4.1-mini` every field was right on 14 of 14 tuning documents and on 6 of 6 held-out documents written after tuning, with no invented values. |
 | Does the agent pick the right tool, and does the framework matter? | I scored it on 21 labeled questions (8 documentation, 5 equipment status, 4 needing both, 4 too vague to answer without a clarifying question), 2 runs each, with the agent built on Semantic Kernel and again on LangChain sharing the same prompt, tools, response format and validation. Both chose the right tools on 41 of 42 turns and returned valid JSON on 42 of 42; the one miss for each was the same question, answered without searching. Semantic Kernel was faster (median 7.6 s per turn vs 11.5 s). Details in [Comparing Semantic Kernel and LangChain](#comparing-semantic-kernel-and-langchain). |
 | Does the MongoDB history hold up on live traffic? | Yes. The 21 labeled agent questions went through the real `/agent` endpoint on `gpt-4.1-mini` into MongoDB 7: all 21 turns read back with their tool calls exactly as returned (0 mismatches), in order, across 4 sessions. The review queue caught 2 turns, both false alarms from the safety layers (see [below](#conversation-history-in-mongodb)). |
-| Are there automated tests? | Yes: 105 pytest tests (the MongoDB history store and its API against both an in-memory MongoDB and a real MongoDB 7 server, the LangChain agent's tool loop with a scripted model, field extraction and its grounding checks, text splitting, file loading, safety and groundedness checks, answer scoring, structured-output validation with its retry and fallback, the MCP server through a real MCP client session, the Gradio UI handlers and the whole API end to end with the real embedding model and a temporary vector store). They run offline in GitHub Actions along with a Docker build. |
+| Are there automated tests? | Yes: 118 pytest tests (the LangGraph agent's approval, decline, memory and retry paths with a scripted model, the MongoDB history store and its API against both an in-memory MongoDB and a real MongoDB 7 server, the LangChain agent's tool loop with a scripted model, field extraction and its grounding checks, text splitting, file loading, safety and groundedness checks, answer scoring, structured-output validation with its retry and fallback, the MCP server through a real MCP client session, the Gradio UI handlers and the whole API end to end with the real embedding model and a temporary vector store). They run offline in GitHub Actions along with a Docker build. |
 
 While writing the tests I found and fixed a real bug: a long log with no blank lines or sentence punctuation used to become a single 24,579-character chunk. It now splits into 50 chunks under 550 characters, and the sample documents chunk exactly as before.
 
@@ -516,6 +518,35 @@ What I took from it:
 - **The defaults did change the reliability.** On my first full run, 4 of 42 LangChain turns hung until my 120-second cutoff while Semantic Kernel had none. LangChain's chat models default to `timeout=None` and `max_retries=None`, while Semantic Kernel inherits the OpenAI SDK's defaults, which retry. After I set an explicit 60-second timeout and 2 retries, LangChain completed every turn. That first run is kept in [`bench/agent_framework_results_no_timeout.json`](bench/agent_framework_results_no_timeout.json).
 - **Semantic Kernel was faster on this setup** (median 7.6 s vs 11.5 s). I measured it but didn't profile why, so I'm not claiming a cause.
 - With equal results, I kept Semantic Kernel as the agent behind `POST /agent`. The LangChain version stays as a tested second implementation and the baseline for this comparison.
+
+### LangGraph version: memory and an approval step
+
+[`app/services/agent_langgraph.py`](app/services/agent_langgraph.py) rebuilds the agent as a LangGraph state graph (a ReAct loop: `agent` -> `tools` or `approval` -> `agent`) and adds two things the other versions don't have:
+
+- **Memory.** Each turn runs on a `thread_id`, and an `InMemorySaver` checkpointer keeps the thread's messages, so "When was it last serviced?" after "What is PUMP-01's status?" is read against the earlier turn. Separate threads share nothing.
+- **A human approval step before any write.** The agent gets a third tool, `create_work_order` (a mock store, like the equipment status lookup). When the model calls it, the `approval` node pauses the graph with `interrupt()`. Nothing is saved until the thread is resumed with `Command(resume={"approved": True})`; a decline is passed back to the model as a tool result so it can tell the user nothing was created. The paused write lives in the checkpoint, so the approval can come in a later request.
+
+It shares the two read tools, the chat-model settings, the JSON answer format and the validate-and-retry loop with the other two agents. 13 offline tests in [`tests/test_agent_langgraph.py`](tests/test_agent_langgraph.py) drive it with a scripted model: a write pauses before anything is saved, an approved write is saved once and cited, a declined write saves nothing, memory carries into a follow-up but not across threads, and invalid JSON gets the shared retry on the same thread. [`bench/langgraph_hitl_eval.py`](bench/langgraph_hitl_eval.py) runs the same checks against a live model.
+
+**Running the agents on a local model.** With Ollama, a `response_format` constrains decoding to JSON, so the model can no longer emit tool calls (all three agents called no tools at all on qwen2.5:7b). Set `AGENT_JSON_MODE=prompt` to ask for the JSON in the system prompt only and let the validate-and-retry loop enforce it; Azure OpenAI and OpenAI keep the default `schema`.
+
+### LlamaIndex retrievers on the same questions
+
+[`bench/llamaindex_retrieval_eval.py`](bench/llamaindex_retrieval_eval.py) gives LlamaIndex the same four documents, the same embedding model (all-MiniLM-L6-v2) and the same 15 questions and metrics as [`bench/retrieval_eval.py`](bench/retrieval_eval.py). Raw output: [`bench/llamaindex_retrieval_results.json`](bench/llamaindex_retrieval_results.json).
+
+| Retriever | Chunks | Right document first (hit@1) | hit@3 |
+|---|---|---|---|
+| This project: semantic | 500 characters | 86.7% | 100% |
+| This project: hybrid (alpha 0.7) | 500 characters | 93.3% | 100% |
+| LlamaIndex vector, default splitter | 10 | 53.3% | 80.0% |
+| LlamaIndex vector, 512 tokens | 17 | 73.3% | 100% |
+| LlamaIndex vector, 128 tokens | 90 | 86.7% | 93.3% |
+| LlamaIndex BM25, 128 tokens | 90 | **100%** | 100% |
+| LlamaIndex fusion (vector + BM25), 128 tokens | 90 | 93.3% | 100% |
+
+- **Chunk size mattered more than the library.** At a size close to this project's 500 characters, LlamaIndex's vector search matched this project's semantic search exactly (86.7%), and its fusion retriever matched the hybrid search (93.3%). With its default splitter, the four documents became only 10 large chunks and top-1 fell to 53.3%.
+- **Keyword search alone won here.** BM25 on small chunks ranked the right document first on all 15 questions. These questions name fault codes and part terms that appear word for word in the documents, so I read this as "this set rewards exact terms", not as proof that BM25 is better in general; 15 questions is too few to separate 93.3% from 100%.
+- The LlamaIndex packages are only needed for this benchmark, so they live in [`requirements-bench.txt`](requirements-bench.txt), not in the app's requirements.
 
 **Deployment:** the Azure OpenAI and Content Safety resources used here were created by hand in Cloud Shell, and `deploy/azure_setup.sh` plus the Container Apps rollout are ready to run end to end as the next step.
 

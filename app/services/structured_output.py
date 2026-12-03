@@ -60,6 +60,13 @@ STRUCTURED_ANSWER_SCHEMA: dict = {
     "additionalProperties": False,
 }
 
+def agent_response_format() -> dict | None:
+    """The response_format the agents send, or None when AGENT_JSON_MODE is "prompt"."""
+    from app.core.config import settings
+
+    return None if settings.AGENT_JSON_MODE.strip().lower() == "prompt" else RESPONSE_FORMAT
+
+
 RESPONSE_FORMAT: dict = {
     "type": "json_schema",
     "json_schema": {

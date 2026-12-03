@@ -293,7 +293,9 @@ async def run_agent(query: str) -> AgentResult:
     kernel.add_plugin(EquipmentStatusPlugin(), plugin_name="equipment")
 
     execution_settings.function_choice_behavior = FunctionChoiceBehavior.Auto()
-    execution_settings.response_format = structured_output.RESPONSE_FORMAT
+    fmt = structured_output.agent_response_format()
+    if fmt is not None:
+        execution_settings.response_format = fmt
 
     trace: list[ToolCallRecord] = []
 

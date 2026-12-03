@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     # configured, then Amazon Bedrock, then plain OpenAI, then the offline fallback.
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-3.5-turbo"
+    # How the agents ask for their JSON answer. "schema" sends the structured-
+    # outputs response_format (Azure OpenAI / OpenAI). "prompt" leaves it out and
+    # relies on the system prompt plus the validate-and-retry loop; local models
+    # served by Ollama need this, because a response_format there constrains
+    # decoding to JSON and the model can no longer emit tool calls.
+    AGENT_JSON_MODE: str = "schema"
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
     MAX_CONTEXT_CHARS: int = 6000   # approximate context budget sent to LLM
 
