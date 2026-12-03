@@ -541,6 +541,18 @@ What I took from it:
 
 It shares the two read tools, the chat-model settings, the JSON answer format and the validate-and-retry loop with the other two agents. 13 offline tests in [`tests/test_agent_langgraph.py`](tests/test_agent_langgraph.py) drive it with a scripted model: a write pauses before anything is saved, an approved write is saved once and cited, a declined write saves nothing, memory carries into a follow-up but not across threads, and invalid JSON gets the shared retry on the same thread. [`bench/langgraph_hitl_eval.py`](bench/langgraph_hitl_eval.py) runs the same checks against a live model.
 
+**Live results on a local model (qwen2.5:7b on Ollama, `AGENT_JSON_MODE=prompt`, 2026-12-03).** The Azure OpenAI deployment used for the earlier runs has since been taken down, so all three agents were re-run side by side on a local model instead. Same 21 questions, 2 runs each ([`bench/agent_framework_results_3way_qwen7b.json`](bench/agent_framework_results_3way_qwen7b.json)):
+
+| | Semantic Kernel | LangChain | LangGraph |
+|---|---|---|---|
+| Right tools chosen | 10 / 42 | 38 / 42 | **39 / 42** |
+| Valid JSON answer | 23 / 42 | 39 / 42 | 38 / 42 |
+| Median seconds per turn | 6.8 | 18.4 | 20.0 |
+
+LangGraph never called `create_work_order` on these questions even though it was available. Semantic Kernel almost never called a tool through Ollama's OpenAI-compatible endpoint (0.07 tool calls per turn), so its low score reflects that connector and model pairing, not the agent design; on Azure OpenAI it scored 41 of 42. These numbers are not comparable with the Azure run, which used a stronger model.
+
+The approval and memory checks ([`bench/langgraph_hitl_results_qwen7b.json`](bench/langgraph_hitl_results_qwen7b.json)) passed 18 of 20: every explicit work-order request paused with the right equipment ID and priority (6 of 6), approve saved exactly one order and decline saved none (4 of 4), and both memory follow-ups were resolved from the earlier turn (4 of 4). The 2 failures were the same scenario: "Raise a work order for the pump." names no pump, and the model tried to create the order anyway instead of asking which one. The approval step stopped it, so nothing was saved, which is exactly the case it exists for.
+
 **Running the agents on a local model.** With Ollama, a `response_format` constrains decoding to JSON, so the model can no longer emit tool calls (all three agents called no tools at all on qwen2.5:7b). Set `AGENT_JSON_MODE=prompt` to ask for the JSON in the system prompt only and let the validate-and-retry loop enforce it; Azure OpenAI and OpenAI keep the default `schema`.
 
 ### LlamaIndex retrievers on the same questions

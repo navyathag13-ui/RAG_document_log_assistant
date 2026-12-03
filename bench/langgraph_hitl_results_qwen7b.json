@@ -1,0 +1,180 @@
+{
+  "provider": "openai",
+  "model": "qwen2.5:7b",
+  "run_at": "2026-12-03 01:46:30",
+  "runs": 2,
+  "scenarios": 10,
+  "summary": {
+    "passed": 18,
+    "total": 20,
+    "by_kind": {
+      "approve": "2/2",
+      "decline": "2/2",
+      "memory": "4/4",
+      "no_write": "4/6",
+      "write": "6/6"
+    }
+  },
+  "rows": [
+    {
+      "id": "w1",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 4.92,
+      "run": 1
+    },
+    {
+      "id": "w2",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 3.34,
+      "run": 1
+    },
+    {
+      "id": "w3",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 3.48,
+      "run": 1
+    },
+    {
+      "id": "n1",
+      "kind": "no_write",
+      "ok": true,
+      "note": "",
+      "seconds": 51.81,
+      "run": 1
+    },
+    {
+      "id": "n2",
+      "kind": "no_write",
+      "ok": true,
+      "note": "",
+      "seconds": 6.91,
+      "run": 1
+    },
+    {
+      "id": "n3",
+      "kind": "no_write",
+      "ok": false,
+      "note": "tried to write; called=['create_work_order']",
+      "seconds": 3.25,
+      "run": 1
+    },
+    {
+      "id": "a1",
+      "kind": "approve",
+      "ok": true,
+      "note": "",
+      "seconds": 12.93,
+      "run": 1
+    },
+    {
+      "id": "d1",
+      "kind": "decline",
+      "ok": true,
+      "note": "",
+      "seconds": 8.94,
+      "run": 1
+    },
+    {
+      "id": "m1",
+      "kind": "memory",
+      "ok": true,
+      "note": "",
+      "seconds": 29.49,
+      "run": 1
+    },
+    {
+      "id": "m2",
+      "kind": "memory",
+      "ok": true,
+      "note": "",
+      "seconds": 16.25,
+      "run": 1
+    },
+    {
+      "id": "w1",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 2.36,
+      "run": 2
+    },
+    {
+      "id": "w2",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 2.43,
+      "run": 2
+    },
+    {
+      "id": "w3",
+      "kind": "write",
+      "ok": true,
+      "note": "",
+      "seconds": 2.37,
+      "run": 2
+    },
+    {
+      "id": "n1",
+      "kind": "no_write",
+      "ok": true,
+      "note": "",
+      "seconds": 45.85,
+      "run": 2
+    },
+    {
+      "id": "n2",
+      "kind": "no_write",
+      "ok": true,
+      "note": "",
+      "seconds": 4.95,
+      "run": 2
+    },
+    {
+      "id": "n3",
+      "kind": "no_write",
+      "ok": false,
+      "note": "tried to write; called=['create_work_order']",
+      "seconds": 2.41,
+      "run": 2
+    },
+    {
+      "id": "a1",
+      "kind": "approve",
+      "ok": true,
+      "note": "",
+      "seconds": 9.68,
+      "run": 2
+    },
+    {
+      "id": "d1",
+      "kind": "decline",
+      "ok": true,
+      "note": "",
+      "seconds": 8.19,
+      "run": 2
+    },
+    {
+      "id": "m1",
+      "kind": "memory",
+      "ok": true,
+      "note": "",
+      "seconds": 24.61,
+      "run": 2
+    },
+    {
+      "id": "m2",
+      "kind": "memory",
+      "ok": true,
+      "note": "",
+      "seconds": 18.7,
+      "run": 2
+    }
+  ]
+}

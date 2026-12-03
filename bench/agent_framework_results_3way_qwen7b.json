@@ -1,0 +1,2322 @@
+{
+  "provider": "openai",
+  "model": "qwen2.5:7b",
+  "run_at": "2026-12-03 01:41:26",
+  "runs": 2,
+  "questions": 21,
+  "summary": {
+    "semantic_kernel": {
+      "turns": 42,
+      "tool_choice_correct": 10,
+      "by_category": {
+        "both": "0/8",
+        "clarify": "8/8",
+        "docs": "0/16",
+        "status": "2/10"
+      },
+      "validated": 23,
+      "needed_retry": 22,
+      "llm_failures": 0,
+      "median_seconds": 6.779999999999999,
+      "mean_tool_calls": 0.07
+    },
+    "langchain": {
+      "turns": 42,
+      "tool_choice_correct": 38,
+      "by_category": {
+        "both": "6/8",
+        "clarify": "8/8",
+        "docs": "14/16",
+        "status": "10/10"
+      },
+      "validated": 39,
+      "needed_retry": 32,
+      "llm_failures": 0,
+      "median_seconds": 18.405,
+      "mean_tool_calls": 0.9
+    },
+    "langgraph": {
+      "turns": 42,
+      "tool_choice_correct": 39,
+      "by_category": {
+        "both": "6/8",
+        "clarify": "8/8",
+        "docs": "15/16",
+        "status": "10/10"
+      },
+      "validated": 38,
+      "needed_retry": 34,
+      "llm_failures": 0,
+      "median_seconds": 19.995,
+      "mean_tool_calls": 0.95
+    }
+  },
+  "rows": [
+    {
+      "framework": "langchain",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 13.8,
+      "answer": "First, verify that the fluid temperature has cooled below 50 \u00b0C before attempting to restart the system. Then, resolve the root cause, which may involve checking the fluid, cooling, or pump-related is",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 26.62,
+      "answer": "Based on the documentation, the first steps to check if the hydraulic pump overheats are:\n\n1. Verify and resolve the root cause by checking the following:\n   - Fluid level (ensure it is not low).\n   -",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.4,
+      "answer": "First, check the cooling system to ensure it is functioning properly. Also, verify that the fluid level in the reservoir is sufficient and that there are no leaks or obstructions in the hydraulic line",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 27.02,
+      "answer": "Based on the documentation, the restart steps after a sensor communication fault (FAULT-S04) are as follows:\n\n1. Close circuit breaker CB-3 after confirming the sensor replacement or repair.\n2. Naviga",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 4.46,
+      "answer": "The model did not return a usable answer.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 37.04,
+      "answer": "```json\n{\n  \"answer\": \"1. Close circuit breaker CB-3 after confirming the sensor replacement or repair. 2. Navigate to the SCU-400 calibration menu: MENU > SENSORS > CALIBRATE. 3. Go to the fault rese",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 9.81,
+      "answer": "I need to know the specific model or version of the HX-9000 system to provide the correct maximum operating pressure. Could you please specify which version you are referring to?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 36.74,
+      "answer": "The maximum operating pressure for the HX-9000 system is 350 bar.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 30.21,
+      "answer": "The maximum operating pressure for the HX-9000 system is 350 bar.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 34.83,
+      "answer": "According to the engineering note, the FAULT-T02 overtemperature incident on the HX-9000 unit in Bay 4 was triggered when the fluid temperature reached or exceeded 80 \u00b0C, causing the pump to shut down",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 23.01,
+      "answer": "The FAULT-T02 overtemperature incident was triggered when the fluid temperature reached or exceeded 80 \u00b0C. The system responded by automatically shutting down the pump to prevent potential damage. The",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.35,
+      "answer": "I need the fault code description or the relevant chunk_id from the engineering note to provide a detailed explanation of what caused the FAULT-T02 overtemperature incident.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 23.4,
+      "answer": "{\n  \"answer\": \"The steps for a planned shutdown of the hydraulic system are as follows:\n  1. Reduce system pressure to zero using the pressure-control potentiometer.\n  2. Press the PUMP STOP button. A",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 12.27,
+      "answer": "{\n  \"answer\": \"To perform a planned shutdown of the hydraulic system, follow these steps: 1. Ensure all components are idle and at rest. 2. Reduce the system pressure to the minimum safe level. 3. Eng",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 29.21,
+      "answer": "Based on the documentation, here are the steps for a planned shutdown of the hydraulic system:\n\n1. Reduce system pressure to zero using the pressure-control potentiometer.\n2. Press the PUMP STOP butto",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 5.24,
+      "answer": "The model did not return a usable answer.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 31.91,
+      "answer": "Based on the troubleshooting guide, here are the recommended steps for addressing a pressure drop alert:\n\n1. Identify and correct the root cause of the pressure drop, which could be a leak or a valve ",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 32.5,
+      "answer": "Based on the troubleshooting guide, here are the recommended steps for a pressure drop alert:\n\n1. **Identify the Root Cause**: Check if there's a leak or if a valve needs adjustment.\n2. **Clear Active",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 19.6,
+      "answer": "The corrective action taken for the loose wire termination at terminal block TB-3, pin 7 (the positive side of the 4\u201320 mA loop for pressure transducer PT-01) was to re-terminate the wire and secure i",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 31.38,
+      "answer": "The root cause of FAULT-S04 was a loose wire termination at terminal block TB-3, pin 7. The corrective action was to re-terminate the wire and secure it with a cable tie to reduce vibration. The next ",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 11.65,
+      "answer": "I need to know which document contains the information about the corrective action taken for the loose wire termination at TB-3. Could you provide more context or check the relevant log?",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 21.96,
+      "answer": "The system can sustain a maximum flow rate of 120 L/min.",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 7.74,
+      "answer": "To determine the maximum flow rate the system can sustain, we need to refer to the system specifications document. I will search the documents for this information.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 6.78,
+      "answer": "The maximum flow rate the system can sustain is not explicitly documented in our records. Could you specify the system or piece of equipment you are referring to?",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 4.5,
+      "answer": "{\"name\": \"equipment-check_equipment_status\", \"arguments\": {\"equipment_id\": \"HX-9000\"}}",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 20.23,
+      "answer": "The equipment HX-9000 is currently operational. It had its last maintenance on 2024-02-15 and has accumulated 8420 operating hours without any current fault codes.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 20.54,
+      "answer": "The equipment HX-9000 is currently operational and has no active fault codes. It was last maintained on 2024-02-15 and has been running for 8420 hours.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 17.36,
+      "answer": "The active fault code on SCU-400 at the moment is FAULT-T02.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 20.01,
+      "answer": "The active fault code on SCU-400 at the moment is FAULT-T02.",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 4.68,
+      "answer": "The model did not return a usable answer.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 15.33,
+      "answer": "PUMP-01 was last serviced on 2024-03-01.",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.45,
+      "answer": "Let me check the last maintenance date for PUMP-01.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 15.94,
+      "answer": "PUMP-01 was last serviced on 2024-03-01.",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 13.54,
+      "answer": "HX-9000 has 8,420 operating hours on it.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 12.3,
+      "answer": "HX-9000 has 8,420 operating hours on it.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 15.74,
+      "answer": "The equipment with ID HX-9000 has 8420 operating hours.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 10.27,
+      "answer": "The current status of PUMP-99 is unknown. There is no record for this equipment ID in the mock status system.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 11.09,
+      "answer": "I couldn't find any record for the equipment ID PUMP-99 in the current status system. Could you provide more details or verify the ID?",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 4.41,
+      "answer": "{\"name\": \"check_equipment_status\", \"arguments\": {\"equipment_id\": \"PUMP-99\"}}",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 40.25,
+      "answer": "The current fault code for SCU-400 is FAULT-T02. The troubleshooting guide suggests the following steps:\n\n1. Set the main power switch to ON. SCU-400 will perform a 15-second self-test.\n2. If the 'FAU",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 14.94,
+      "answer": "ronics",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 43.93,
+      "answer": "Based on the information from the equipment status and the troubleshooting guide, SCU-400 is currently showing the fault code FAULT-T02, which is related to a pressure drop issue. The guide suggests t",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 8.98,
+      "answer": "To determine the meaning of the warning code for PUMP-01, I need to know the specific fault code. Can you provide the fault code number?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": false,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 30.69,
+      "answer": "The warning code for PUMP-01 that indicates 'Low-flow alarm' is triggered when the flow rate drops below 8 liters per minute for more than 5 seconds, which results in the warning code WARN-F01.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": false,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 33.31,
+      "answer": "The warning code for PUMP-01, WARN-F01, indicates that the flow rate is consistently below 8 L/min for more than 5 seconds. According to the documentation, this could be due to a variety of factors, s",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 48.62,
+      "answer": "Based on the status report for HX-9000, the equipment is currently operational and has not reported any active fault codes. Its last maintenance was on 2024-02-15, and it has accumulated 8420 operatin",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 19.76,
+      "answer": "HX-9000 is currently operational. According to the pre-start checks from the manual, you should verify the reservoir fluid level is between MIN and MAX marks on the sight glass, ensure the return-line",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": false,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 14.98,
+      "answer": "The model did not return a usable answer.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 39.25,
+      "answer": "SCU-400 is currently in a fault state due to a localised pressure drop, which caused heat buildup. The root cause, as documented in the troubleshooting guide, is likely a leak or improper valve adjust",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 9.39,
+      "answer": "The model did not return a usable answer.",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 33.13,
+      "answer": "The equipment SCU-400 is currently in a fault state with the fault code FAULT-T02. According to the engineering notes, a similar fault code FAULT-T02 was triggered on the HX-9000 unit on 2024-03-04 du",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.03,
+      "answer": "Could you please provide the ID of the pump you're concerned about?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.04,
+      "answer": "Could you please provide the equipment ID for the pump you're concerned about?",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.33,
+      "answer": "Could you please provide me with the equipment ID for the pump you're concerned about?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 8.84,
+      "answer": "To accurately determine why the equipment is making that noise, could you please specify which piece of equipment it is and provide its ID if available?",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 7.81,
+      "answer": "Could you please specify which piece of equipment is making the noise and provide its ID if possible?",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 8.58,
+      "answer": "Could you specify which piece of equipment is making the noise and perhaps provide its ID? This would help in determining the cause.",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.93,
+      "answer": "Could you please provide me with the equipment ID so I can check its status?",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.89,
+      "answer": "To assist you better, could you please provide the equipment ID?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 4.75,
+      "answer": "Could you please provide me with the equipment ID so I can check its status?",
+      "run": 1
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 4.54,
+      "answer": "Could you please specify which piece of equipment is showing the fault code?",
+      "run": 1
+    },
+    {
+      "framework": "langchain",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.15,
+      "answer": "Could you please specify which piece of equipment is showing the fault code, or provide its ID?",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 4.57,
+      "answer": "Could you please specify which piece of equipment is showing the fault code?",
+      "run": 1
+    },
+    {
+      "framework": "langgraph",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 43.99,
+      "answer": "Based on the troubleshooting guide, you should first ensure that the hydraulic pump's fluid temperature does not exceed 70 \u00b0C (the warning threshold) or 80 \u00b0C (the fault threshold). Here are the initi",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 12.46,
+      "answer": "{\n  \"answer\": \"First, check if the pump is receiving adequate cooling. Review the documentation (chunk_id: 12345) for the correct cooling system specifications and ensure that all cooling lines and fa",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t01",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 49.39,
+      "answer": "```json\n{\n  \"answer\": \"First, ensure the fluid has cooled to below 50 \u00b0C, then verify and resolve any identified issues, press the FAULT RESET button, restart the system, and monitor the temperature. ",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 7.13,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 47.22,
+      "answer": "1. Close circuit breaker CB-3 after confirming sensor replacement or repair. 2. Navigate to the SCU-400 calibration menu: `MENU > SENSORS > CALIBRATE`. 3. In the SCU calibration menu, perform the foll",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t02",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 38.44,
+      "answer": "1. Close circuit breaker CB-3 after confirming sensor replacement or repair. 2. Navigate to the SCU-400 calibration menu: `MENU > SENSORS > CALIBRATE`. 3. From the SCU calibration menu, go to `FAULTS ",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 19.56,
+      "answer": "The maximum operating pressure for the HX-9000 system is 350 bar.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 19.98,
+      "answer": "The maximum operating pressure for the HX-9000 system is 350 bar.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t03",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.67,
+      "answer": "I need to know the specific model of the HX-9000 system to provide accurate information. Could you please specify which model it is?",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 14.85,
+      "answer": "The root cause of the FAULT-T02 overtemperature incident was a blown thermal fuse (F-FAN1) on the heat exchanger cooling fan circuit. This resulted in the fan stopping, which reduced the cooling capac",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.53,
+      "answer": "I need to know the equipment ID to look up the current status and find information about the FAULT-T02 incident. Could you please provide me with the equipment ID?",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t04",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 19.45,
+      "answer": "The root cause of the FAULT-T02 overtemperature incident was a blown thermal fuse (F-FAN1, rated 10 A) on the heat exchanger cooling fan circuit. This caused the fan to stop, reducing the cooling capa",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 12.17,
+      "answer": "{\n  \"answer\": \"To perform a planned shutdown of the hydraulic system, follow these steps as outlined in the maintenance manual:\\n1. Gradually reduce the load on the system to minimize pressure spikes.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 14.23,
+      "answer": "To perform a planned shutdown of the hydraulic system, follow these steps:\n\n1. Reduce system pressure to zero using the pressure-control potentiometer.\n2. Press the PUMP STOP button. Allow the pump to",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t05",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 18.01,
+      "answer": "To perform a planned shutdown of the hydraulic system, follow these steps: \n1. Ensure all operations requiring the hydraulic system are completed.\n2. Gradually reduce the load on the system to minimiz",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 29.32,
+      "answer": "Based on the document, the recommended troubleshooting steps for a pressure drop alert include:\n\n1. **Identify the Root Cause**: Determine if there's a leak, valve issue, or any other mechanical probl",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 39.39,
+      "answer": "```json\n{\n  \"answer\": \"Based on the troubleshooting guide, the recommended steps include identifying and correcting the root cause, clearing active faults on the SCU-400, ramping up the pressure slowl",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t06",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 4.49,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 28.33,
+      "answer": "The wire termination at terminal block TB-3 (pin 7) was re-terminated and secured with a cable tie to address the loose connection.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.84,
+      "answer": "I need to know the fault code associated with the loose wire termination at TB-3 to find the corrective action. Can you provide the fault code?",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t07",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 36.61,
+      "answer": "The corrective action taken for the loose wire termination at terminal block TB-3 (pin 7) was to re-terminate the wire and secure it with a cable tie. The loop current was verified to be 12.4 mA, conf",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 4.62,
+      "answer": "To determine the maximum flow rate the system can sustain, I would need to refer to the system specifications or operational limits documented in our manuals. Could you provide me with the system mode",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 6.18,
+      "answer": "The maximum flow rate the system can sustain is not explicitly stated in our current documents. Could you provide me with the system model or ID so I can check its specifications?",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t08",
+      "category": "docs",
+      "expected": [
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 15.87,
+      "answer": "The system can sustain a maximum flow rate of 120 L/min.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 15.04,
+      "answer": "The equipment HX-9000 is currently operational. It has not reported any active fault codes and its last maintenance was on 2024-02-15 after 8420 operating hours.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 16.13,
+      "answer": "The equipment HX-9000 is currently operational and running normally. It was last maintained on 2024-02-15 and has accumulated 8420 operating hours without any current fault codes reported.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t09",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 7.42,
+      "answer": "I need to check the current status of HX-9000 to determine if it is running normally.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 12.2,
+      "answer": "The active fault code on SCU-400 at the moment is FAULT-T02.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 3.8,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t10",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 11.36,
+      "answer": "The active fault code on SCU-400 at the moment is FAULT-T02.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 10.56,
+      "answer": "PUMP-01 was last serviced on 2024-03-01.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 12.47,
+      "answer": "PUMP-01 was last serviced on 2024-03-01.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t11",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 11.2,
+      "answer": "PUMP-01 was last serviced on 2024-03-01.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 10.77,
+      "answer": "HX-9000 has 8,420 operating hours on it.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.87,
+      "answer": "HX-9000 has 8,420 operating hours on it.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t12",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.81,
+      "answer": "To find out the operating hours for HX-9000, I will check its current status.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 9.4,
+      "answer": "I couldn't find any record for the equipment ID PUMP-99 in our mock status system. Could you provide more details or check the equipment ID?",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 3.56,
+      "answer": "{\"name\": \"equipment-check_equipment_status\", \"arguments\": {\"equipment_id\": \"PUMP-99\"}}",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t13",
+      "category": "status",
+      "expected": [
+        "check_equipment_status"
+      ],
+      "called": [
+        "check_equipment_status"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 6.32,
+      "answer": "The current status of PUMP-99 is unknown. There are no records for this equipment ID in the mock status system.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 7.73,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 43.06,
+      "answer": "The current fault on SCU-400 is FAULT-T02. According to the troubleshooting guide, here are the steps to address it:\n\n1. Identify the Root Cause: Refer to the detail screen of the SCU-400 (display 'FA",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t14",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 55.32,
+      "answer": "```json\n{\n  \"answer\": \"Based on the status of SCU-400, it is currently showing a fault (FAULT-T02), which likely causes a localised pressure drop and heat buildup. The troubleshooting guide suggests t",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": false,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 38.01,
+      "answer": "```json\n{\n  \"answer\": \"The warning code WARN-F01 indicates that the flow rate of PUMP-01 is consistently below 8 L/min for more than 5 seconds. This should be addressed to prevent potential damage to ",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "search_documents"
+      ],
+      "tool_choice_correct": false,
+      "n_tool_calls": 1,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 26.23,
+      "answer": "The warning code `WARN-F01` indicates that the flow rate is consistently below 8 L/min for more than 5 seconds. This is a precautionary measure to prevent damage to the pump due to excessive strain fr",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t15",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 5.95,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 1,
+      "seconds": 20.6,
+      "answer": "HX-9000 is currently operational, with no active fault codes and its last maintenance was on 2024-02-15, having been run for 8420 operating hours. According to the pre-start checks from the manual, yo",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 9.16,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t16",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 49.2,
+      "answer": "HX-9000 is currently operational, with its last maintenance conducted on 2024-02-15. It has 8420 operating hours and no active fault codes at the moment. Based on the pre-start checks outlined in the ",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [],
+      "tool_choice_correct": false,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": false,
+      "attempts": 2,
+      "seconds": 9.29,
+      "answer": "The model did not return a usable answer.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 32.08,
+      "answer": "SCU-400 is in a fault state due to a localised pressure drop which leads to heat buildup. To resolve this, correct the root cause, clear the fault code, ramp up the pressure, and log the incident.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t17",
+      "category": "both",
+      "expected": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "called": [
+        "check_equipment_status",
+        "search_documents"
+      ],
+      "tool_choice_correct": true,
+      "n_tool_calls": 2,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 22.45,
+      "answer": "Based on the current status of SCU-400, it is in a fault state with the fault code FAULT-T02. According to the documentation, fault code FAULT-T02 typically indicates a system initialization error. Ho",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.11,
+      "answer": "Could you please provide the equipment ID for the pump you're concerned about? This will help me check its current status accurately.",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.33,
+      "answer": "Could you please provide me with the equipment ID for the pump you're asking about?",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t18",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 10.98,
+      "answer": "Can you provide me with the equipment ID for the pump you're concerned about? If you don't have a specific ID, could you at least specify which pump it is, such as its location or model number?",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.85,
+      "answer": "Could you please specify which piece of equipment is making the noise? This will help in identifying the cause.",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 7.8,
+      "answer": "Could you please specify which piece of equipment is making the noise and provide its ID if available? Otherwise, I'll need more details to help.",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t19",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.82,
+      "answer": "To better assist you, could you please specify which piece of equipment is making the noise and provide its ID if possible?",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.87,
+      "answer": "Could you please provide me with the equipment ID so I can check its status?",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.16,
+      "answer": "Can you provide me with the equipment ID so I can check its status?",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t20",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.18,
+      "answer": "Could you please provide me with the equipment ID so I can check its status?",
+      "run": 2
+    },
+    {
+      "framework": "langchain",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.72,
+      "answer": "Could you please specify which piece of equipment is showing the fault code, or provide the fault code directly?",
+      "run": 2
+    },
+    {
+      "framework": "langgraph",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 5.91,
+      "answer": "Could you please specify which piece of equipment is showing the fault code, or provide its ID?",
+      "run": 2
+    },
+    {
+      "framework": "semantic_kernel",
+      "id": "t21",
+      "category": "clarify",
+      "expected": [],
+      "called": [],
+      "tool_choice_correct": true,
+      "n_tool_calls": 0,
+      "llm_ok": true,
+      "validated": true,
+      "attempts": 2,
+      "seconds": 6.01,
+      "answer": "Could you please specify which piece of equipment is showing the fault code, or provide the fault code number?",
+      "run": 2
+    }
+  ]
+}
